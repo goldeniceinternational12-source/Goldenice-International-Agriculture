@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goldenice International | Agriculture & Gold Investment</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #C9A96E;
+            --gold-dark: #A68A4F;
+            --gold-light: #f5efe3;
+            --black: #0f0f0f;
+            --dark: #1a1a1a;
+            --dark-gray: #2d2d2d;
+            --medium-gray: #666;
+            --light-gray: #f8f8f8;
+            --white: #ffffff;
+            --success: #27ae60;
+            --success-dark: #1e8449;
+            --eth-blue: #627EEA;
+            --border: #e5e5e5;
+            --shadow: 0 4px 30px rgba(0,0,0,0.08);
+            --shadow-gold: 0 8px 40px rgba(201, 169, 110, 0.2);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(20px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #aaa;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .header-cta {
+            padding: 12px 28px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .header-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--black) 0%, var(--dark) 50%, #1a1510 100%);
+            display: flex;
+            align-items: center;
+            padding: 120px 24px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(201, 169, 110, 0.15) 0%, transparent 70%);
+            animation: pulse-glow 6s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(201, 169, 110, 0.15);
+            border: 1px solid rgba(201, 169, 110, 0.3);
+            border-radius: 30px;
+            color: var(--gold);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--gold), #f0d99c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #aaa;
+            margin-bottom: 32px;
+            line-height: 1.8;
+            max-width: 540px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .hero-stat {
+            text-align: left;
+        }
+
+        .hero-stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+            display: block;
+        }
+
+        .hero-stat-label {
+            font-size: 0.85rem;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn-primary {
+            padding: 16px 36px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(201, 169, 110, 0.35);
+        }
+
+        .btn-outline {
+            padding: 16px 36px;
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-card {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(201, 169, 110, 0.2);
+            border-radius: 24px;
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), transparent);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .card-title {
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--success);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .eth-price {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .eth-price .amount {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .eth-price .change {
+            color: var(--success);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .eth-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+        }
+
+        .mini-chart {
+            height: 120px;
+            margin-bottom: 20px;
+        }
+
+        .wallet-info {
+            background: rgba(201, 169, 110, 0.08);
+            border-radius: 12px;
+            padding: 16px;
+            border: 1px solid rgba(201, 169, 110, 0.15);
+        }
+
+        .wallet-label {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .wallet-address {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: var(--gold);
+            word-break: break-all;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .copy-btn {
+            background: rgba(201, 169, 110, 0.2);
+            border: none;
+            color: var(--gold);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .copy-btn:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* Notice Banner */
+        .notice-banner {
+            background: linear-gradient(90deg, var(--eth-blue), #4c63c9);
+            color: var(--white);
+            padding: 16px 24px;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .notice-banner strong {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin: 0 4px;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 100px 24px;
+        }
+
+        .section-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-label {
+            display: inline-block;
+            padding: 6px 16px;
+            background: var(--gold-light);
+            color: var(--gold-dark);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+            color: var(--black);
+        }
+
+        .section-header p {
+            color: var(--medium-gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Investment Plans */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .plan-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px 32px;
+            border: 2px solid var(--border);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .plan-card.featured {
+            border-color: var(--gold);
+            background: linear-gradient(180deg, var(--white) 0%, var(--gold-light) 100%);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: var(--gold);
+            color: var(--white);
+            padding: 6px 40px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transform: rotate(45deg);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .plan-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--gold-light);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 24px;
+        }
+
+        .plan-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .plan-card .description {
+            color: var(--medium-gray);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .plan-return {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold-dark);
+            margin-bottom: 4px;
+        }
+
+        .plan-return-label {
+            color: var(--medium-gray);
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+
+        .plan-features li {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: var(--dark-gray);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-features li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        .plan-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--black);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .plan-btn:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .plan-card.featured .plan-btn {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--white);
+        }
+
+        /* How It Works */
+        .how-it-works {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .how-it-works .section-header h2,
+        .how-it-works .section-header p {
+            color: var(--white);
+        }
+
+        .how-it-works .section-header p {
+            color: #888;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .step-box {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(201, 169, 110, 0.15);
+            border-radius: 16px;
+            padding: 40px 28px;
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .step-box:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+            background: rgba(201, 169, 110, 0.05);
+        }
+
+        .step-num {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin: 0 auto 20px;
+        }
+
+        .step-box h3 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: var(--white);
+        }
+
+        .step-box p {
+            font-size: 0.9rem;
+            color: #888;
+            line-height: 1.6;
+        }
+
+        .step-arrow {
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            font-size: 1.5rem;
+            opacity: 0.4;
+        }
+
+        .step-box:last-child .step-arrow {
+            display: none;
+        }
+
+        .verification-notice {
+            margin-top: 48px;
+            background: rgba(201, 169, 110, 0.1);
+            border: 1px solid rgba(201, 169, 110, 0.2);
+            border-radius: 16px;
+            padding: 32px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .notice-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(201, 169, 110, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .notice-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--gold);
+        }
+
+        .notice-content p {
+            color: #aaa;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Charts Section */
+        .charts-section {
+            background: var(--light-gray);
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .chart-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .chart-header h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .chart-filters {
+            display: flex;
+            gap: 8px;
+        }
+
+        .chart-filter {
+            padding: 6px 14px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .chart-filter.active,
+        .chart-filter:hover {
+            background: var(--gold);
+            color: var(--white);
+            border-color: var(--gold);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 350px;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--gold);
+        }
+
+        .stat-card h4 {
+            font-size: 0.85rem;
+            color: var(--medium-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card .value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 4px;
+        }
+
+        .stat-card .change {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .change.positive {
+            color: var(--success);
+        }
+
+        /* Deposit Section */
+        .deposit-section {
+            background: var(--white);
+        }
+
+        .deposit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .deposit-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .deposit-info p {
+            color: var(--medium-gray);
+            margin-bottom: 32px;
+            line-height: 1.8;
+        }
+
+        .eth-highlight {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(98, 126, 234, 0.1);
+            color: var(--eth-blue);
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .deposit-steps {
+            list-style: none;
+        }
+
+        .deposit-steps li {
+            display: flex;
+            gap: 16px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .deposit-steps li:last-child {
+            border-bottom: none;
+        }
+
+        .step-marker {
+            width: 36px;
+            height: 36px;
+            background: var(--gold-light);
+            color: var(--gold-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .step-detail h4 {
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .step-detail p {
+            color: var(--medium-gray);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .deposit-card {
+            background: var(--black);
+            border-radius: 24px;
+            padding: 40px;
+            color: var(--white);
+            position: sticky;
+            top: 100px;
+        }
+
+        .deposit-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .deposit-card .subtitle {
+            color: #888;
+            font-size: 0.95rem;
+            margin-bottom: 32px;
+        }
+
+        .wallet-display {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(201, 169, 110, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .wallet-display-label {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .wallet-display-label .eth-icon {
+            width: 20px;
+            height: 20px;
+            background: var(--eth-blue);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+
+        .wallet-address-box {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: var(--gold);
+            word-break: break-all;
+            background: rgba(0,0,0,0.3);
+            padding: 16px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .copy-address-btn {
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .copy-address-btn:hover {
+            background: var(--white);
+        }
+
+        .qr-placeholder {
+            width: 180px;
+            height: 180px;
+            background: var(--white);
+            border-radius: 12px;
+            margin: 24px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--black);
+            font-size: 0.85rem;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .deposit-warning {
+            background: rgba(243, 156, 18, 0.1);
+            border: 1px solid rgba(243, 156, 18, 0.3);
+            border-radius: 10px;
+            padding: 16px;
+            font-size: 0.9rem;
+            color: #f0c27b;
+            line-height: 1.6;
+        }
+
+        .deposit-warning strong {
+            color: var(--warning);
+        }
+
+        /* Proof Upload */
+        .proof-section {
+            background: var(--light-gray);
+        }
+
+        .proof-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 48px;
+            box-shadow: var(--shadow);
+        }
+
+        .proof-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--dark-gray);
+        }
+
+        .form-group label .required {
+            color: var(--error);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            background: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .file-dropzone {
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: var(--light-gray);
+        }
+
+        .file-dropzone:hover,
+        .file-dropzone.dragover {
+            border-color: var(--gold);
+            background: var(--gold-light);
+        }
+
+        .file-dropzone input {
+            display: none;
+        }
+
+        .dropzone-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .file-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .file-item {
+            background: var(--gold-light);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gold-dark);
+        }
+
+        .submit-proof-btn {
+            padding: 18px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-proof-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .verification-timeline {
+            margin-top: 32px;
+            padding: 24px;
+            background: var(--light-gray);
+            border-radius: 12px;
+        }
+
+        .verification-timeline h4 {
+            font-size: 1rem;
+            margin-bottom: 16px;
+            color: var(--dark-gray);
+        }
+
+        .v-step {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 0;
+            opacity: 0.5;
+        }
+
+        .v-step.active {
+            opacity: 1;
+        }
+
+        .v-step.completed {
+            opacity: 1;
+        }
+
+        .v-step.completed .v-dot {
+            background: var(--success);
+            border-color: var(--success);
+            color: var(--white);
+        }
+
+        .v-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            background: var(--white);
+        }
+
+        .v-step.active .v-dot {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--white);
+        }
+
+        .v-info h5 {
+            font-size: 0.95rem;
+            margin-bottom: 2px;
+        }
+
+        .v-info p {
+            font-size: 0.85rem;
+            color: var(--medium-gray);
+            margin: 0;
+        }
+
+        /* Security Section */
+        .security-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .security-card {
+            text-align: center;
+            padding: 32px 24px;
+        }
+
+        .security-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--gold-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 20px;
+        }
+
+        .security-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .security-card p {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 60px 24px 24px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-brand .logo {
+            color: var(--white);
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            color: #888;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #888;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 40px auto 0;
+            padding-top: 24px;
+            border-top: 1px solid #222;
+            text-align: center;
+            color: #555;
+            font-size: 0.85rem;
+        }
+
+        .risk-disclaimer {
+            max-width: 1400px;
+            margin: 0 auto 32px;
+            padding: 20px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid #222;
+            border-radius: 12px;
+            color: #666;
+            font-size: 0.85rem;
+            line-height: 1.7;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .toast {
+            background: var(--black);
+            color: var(--white);
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-hover);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.4s ease;
+            min-width: 320px;
+            border-left: 4px solid var(--gold);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .plans-grid,
+            .steps-grid,
+            .security-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .deposit-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .deposit-card {
+                position: static;
+            }
+
+            .step-arrow {
+                display: none;
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-stats {
+                gap: 24px;
+            }
+
+            .plans-grid,
+            .steps-grid,
+            .security-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .verification-notice {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .wallet-address-box {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .section {
+                padding: 60px 24px;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">G</div>
+                Golden<span>ice</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#invest">Invest</a></li>
+                <li><a href="#how">How It Works</a></li>
+                <li><a href="#charts">Performance</a></li>
+                <li><a href="#deposit">Deposit</a></li>
+                <li><a href="#verify">Verify</a></li>
+            </ul>
+
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <a href="#deposit" class="header-cta">Start Investing</a>
+                <button class="mobile-menu-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notice Banner -->
+    <div class="notice-banner" style="margin-top: 80px;">
+        <span>🔒</span> All deposits are processed exclusively via <strong>Ethereum (ETH)</strong> network. Transactions require proof of payment and are verified within <strong>48 Hours</strong>.
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="dot"></span>
+                    Live Investment Platform
+                </div>
+                <h1>Invest in <span>Agriculture</span> & <span>Gold</span> Assets</h1>
+                <p>Diversify your portfolio with tangible, high-yield agricultural commodities and precious gold assets. Secure, transparent, and powered by blockchain verification.</p>
+                
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">18.5%</span>
+                        <span class="hero-stat-label">Avg. Annual Return</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">$12M+</span>
+                        <span class="hero-stat-label">Assets Under Mgmt</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">2,400+</span>
+                        <span class="hero-stat-label">Active Investors</span>
+                    </div>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="#deposit" class="btn-primary">
+                        Deposit Now
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                    <a href="#how" class="btn-outline">View Procedures</a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="card-header">
+                        <span class="card-title">ETH / USD Live</span>
+                        <div class="live-indicator">
+                            <span class="dot" style="background: var(--success); width: 8px; height: 8px; border-radius: 50%;"></span>
+                            Live
+                        </div>
+                    </div>
+                    <div class="eth-price">
+                        <span class="amount" id="ethPrice">$3,247.85</span>
+                        <span class="change">+2.4%</span>
+                    </div>
+                    <div class="eth-label">Ethereum Network — Accepted Payment</div>
+                    <div class="mini-chart">
+                        <canvas id="miniChart"></canvas>
+                    </div>
+                    <div class="wallet-info">
+                        <div class="wallet-label">Deposit Wallet Address</div>
+                        <div class="wallet-address">
+                            <span id="heroWallet">0x75f3...7c2b</span>
+                            <button class="copy-btn" onclick="copyWallet('0x75f3dd9c350c3d2f2cfc4102618a079cf48f7c2b')">Copy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Plans -->
+    <section class="section" id="invest">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">Investment Plans</span>
+                <h2>Choose Your Investment Tier</h2>
+                <p>Select a plan that aligns with your financial goals. All returns are paid in ETH.</p>
+            </div>
+
+            <div class="plans-grid">
+                <div class="plan-card">
+                    <div class="plan-icon">🌾</div>
+                    <h3>Agriculture Starter</h3>
+                    <p class="description">Invest in sustainable crop production and agricultural commodities.</p>
+                    <div class="plan-return">12%</div>
+                    <div class="plan-return-label">Annual Return</div>
+                    <ul class="plan-features">
+                        <li>Min. Deposit: 0.5 ETH</li>
+                        <li>Duration: 6 Months</li>
+                        <li>Monthly Payouts</li>
+                        <li>Crop Yield Backing</li>
+                        <li>Basic Support</li>
+                    </ul>
+                    <button class="plan-btn" onclick="selectPlan('Agriculture Starter', '0.5')">Select Plan</button>
+                </div>
+
+                <div class="plan-card featured">
+                    <div class="featured-badge">Popular</div>
+                    <div class="plan-icon">🥇</div>
+                    <h3>Gold Standard</h3>
+                    <p class="description">Premium gold-backed investment with physical asset security.</p>
+                    <div class="plan-return">18.5%</div>
+                    <div class="plan-return-label">Annual Return</div>
+                    <ul class="plan-features">
+                        <li>Min. Deposit: 2.0 ETH</li>
+                        <li>Duration: 12 Months</li>
+                        <li>Quarterly Payouts</li>
+                        <li>Physical Gold Backing</li>
+                        <li>Priority Support</li>
+                    </ul>
+                    <button class="plan-btn" onclick="selectPlan('Gold Standard', '2.0')">Select Plan</button>
+                </div>
+
+                <div class="plan-card">
+                    <div class="plan-icon">🏛️</div>
+                    <h3>Agri-Gold Portfolio</h3>
+                    <p class="description">Diversified portfolio combining agriculture and gold assets.</p>
+                    <div class="plan-return">24%</div>
+                    <div class="plan-return-label">Annual Return</div>
+                    <ul class="plan-features">
+                        <li>Min. Deposit: 5.0 ETH</li>
+                        <li>Duration: 18 Months</li>
+                        <li>Bi-Annual Payouts</li>
+                        <li>Mixed Asset Backing</li>
+                        <li>Dedicated Manager</li>
+                    </ul>
+                    <button class="plan-btn" onclick="selectPlan('Agri-Gold Portfolio', '5.0')">Select Plan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section how-it-works" id="how">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label" style="background: rgba(201,169,110,0.2); color: var(--gold);">Procedures</span>
+                <h2>How to Invest</h2>
+                <p>Follow these simple steps to start your investment journey with Goldenice International.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-box">
+                    <div class="step-arrow">→</div>
+                    <div class="step-num">1</div>
+                    <h3>Select a Plan</h3>
+                    <p>Choose between Agriculture, Gold, or mixed portfolio investment tiers based on your capital and goals.</p>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-arrow">→</div>
+                    <div class="step-num">2</div>
+                    <h3>Deposit ETH</h3>
+                    <p>Transfer Ethereum to our official wallet address. Only ETH transfers on the ERC-20 network are accepted.</p>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-arrow">→</div>
+                    <div class="step-num">3</div>
+                    <h3>Submit Proof</h3>
+                    <p>Upload your transaction hash and screenshot as proof of payment for verification.</p>
+                </div>
+
+                <div class="step-box">
+                    <div class="step-num">4</div>
+                    <h3>Verification & Activation</h3>
+                    <p>Our team verifies your transaction within 48 hours. Your investment becomes active upon confirmation.</p>
+                </div>
+            </div>
+
+            <div class="verification-notice">
+                <div class="notice-icon">⏱</div>
+                <div class="notice-content">
+                    <h4>48-Hour Verification Window</h4>
+                    <p>After submitting your proof of transaction, our compliance team will verify your deposit on the Ethereum blockchain. You will receive an email confirmation once your investment is activated. Please ensure you send ETH only from wallets you control.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="section charts-section" id="charts">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">Performance</span>
+                <h2>Investment Analytics</h2>
+                <p>Real-time tracking of our agriculture and gold asset performance.</p>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Portfolio Growth (ETH)</h3>
+                        <div class="chart-filters">
+                            <button class="chart-filter active" onclick="updateChart('1M')">1M</button>
+                            <button class="chart-filter" onclick="updateChart('3M')">3M</button>
+                            <button class="chart-filter" onclick="updateChart('6M')">6M</button>
+                            <button class="chart-filter" onclick="updateChart('1Y')">1Y</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <h4>Total Deposits (ETH)</h4>
+                        <div class="value">3,842.5</div>
+                        <div class="change positive">+12.3% this month</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Investor Payouts (ETH)</h4>
+                        <div class="value">1,204.8</div>
+                        <div class="change positive">+8.7% this month</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Active Contracts</h4>
+                        <div class="value">2,417</div>
+                        <div class="change positive">+156 new this week</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deposit Section -->
+    <section class="section deposit-section" id="deposit">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">Deposit</span>
+                <h2>Make Your Deposit</h2>
+                <p>All transactions are exclusively accepted via Ethereum transfer.</p>
+            </div>
+
+            <div class="deposit-grid">
+                <div class="deposit-info">
+                    <div class="eth-highlight">
+                        <span class="eth-icon">♦</span>
+                        Ethereum Network Only (ERC-20)
+                    </div>
+                    <h3>Send Ethereum to Invest</h3>
+                    <p>Goldenice International exclusively accepts Ethereum (ETH) for all investment deposits. Please ensure you are sending ETH on the Ethereum mainnet (ERC-20). Do not send other cryptocurrencies or tokens — they will be lost and cannot be recovered.</p>
+
+                    <ul class="deposit-steps">
+                        <li>
+                            <div class="step-marker">1</div>
+                            <div class="step-detail">
+                                <h4>Copy Wallet Address</h4>
+                                <p>Use the copy button to ensure the address is correct. Double-check every character.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="step-marker">2</div>
+                            <div class="step-detail">
+                                <h4>Send from Your Wallet</h4>
+                                <p>Use MetaMask, Trust Wallet, or any ERC-20 compatible wallet to send ETH.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="step-marker">3</div>
+                            <div class="step-detail">
+                                <h4>Save Transaction Hash</h4>
+                                <p>After sending, copy the Transaction Hash (TxHash) from your wallet or Etherscan.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="step-marker">4</div>
+                            <div class="step-detail">
+                                <h4>Submit Proof</h4>
+                                <p>Go to the verification section and upload your proof for 48-hour confirmation.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="deposit-card">
+                    <h3>Deposit Wallet</h3>
+                    <p class="subtitle">Send ETH only to this address</p>
+
+                    <div class="wallet-display">
+                        <div class="wallet-display-label">
+                            <span class="eth-icon">♦</span>
+                            Official ETH Address
+                        </div>
+                        <div class="wallet-address-box">
+                            <span id="fullWallet">0x75f3dd9c350c3d2f2cfc4102618a079cf48f7c2b</span>
+                            <button class="copy-address-btn" onclick="copyWallet('0x75f3dd9c350c3d2f2cfc4102618a079cf48f7c2b')">Copy Address</button>
+                        </div>
+                    </div>
+
+                    <div class="qr-placeholder">
+                        <div>
+                            <div style="font-size: 3rem; margin-bottom: 8px;">📱</div>
+                            <div>QR Code Placeholder</div>
+                            <div style="font-size: 0.75rem; color: #999; margin-top: 4px;">Scan to copy address</div>
+                        </div>
+                    </div>
+
+                    <div class="deposit-warning">
+                        <strong>⚠️ Important:</strong> Only send Ethereum (ETH) to this address. Sending other tokens (USDT, BNB, BTC, etc.) will result in permanent loss of funds. Minimum deposit varies by plan. Network: Ethereum Mainnet (ERC-20).
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proof Upload Section -->
+    <section class="section proof-section" id="verify">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">Verification</span>
+                <h2>Submit Proof of Transaction</h2>
+                <p>Upload your transaction details for our team to verify within 48 hours.</p>
+            </div>
+
+            <div class="proof-container">
+                <form class="proof-form" id="proofForm" onsubmit="submitProof(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name <span class="required">*</span></label>
+                            <input type="text" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address <span class="required">*</span></label>
+                            <input type="email" required placeholder="john@example.com">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Selected Plan <span class="required">*</span></label>
+                            <select required id="planSelect">
+                                <option value="">Select your investment plan...</option>
+                                <option value="agriculture">Agriculture Starter (0.5 ETH min)</option>
+                                <option value="gold">Gold Standard (2.0 ETH min)</option>
+                                <option value="portfolio">Agri-Gold Portfolio (5.0 ETH min)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Amount Deposited (ETH) <span class="required">*</span></label>
+                            <input type="number" step="0.001" required placeholder="e.g., 2.500">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Transaction Hash (TxHash) <span class="required">*</span></label>
+                            <input type="text" required placeholder="0x...">
+                        </div>
+                        <div class="form-group">
+                            <label>Sender Wallet Address <span class="required">*</span></label>
+                            <input type="text" required placeholder="0x...">
+                        </div>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Upload Proof of Payment <span class="required">*</span></label>
+                        <div class="file-dropzone" id="dropzone" onclick="document.getElementById('proofFile').click()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+                            <input type="file" id="proofFile" accept="image/*,.pdf" onchange="handleProofFile(event)">
+                            <div class="dropzone-icon">📤</div>
+                            <p><strong>Click to upload</strong> or drag and drop</p>
+                            <p style="font-size: 0.85rem; color: var(--medium-gray); margin-top: 8px;">Screenshot of transaction, PDF, or image (Max 10MB)</p>
+                        </div>
+                        <div class="file-list" id="fileList"></div>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Additional Notes</label>
+                        <textarea placeholder="Any additional information about your deposit..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-proof-btn">Submit for Verification</button>
+
+                    <div class="verification-timeline" id="verifyTimeline" style="display: none;">
+                        <h4>Verification Status</h4>
+                        <div class="v-step completed">
+                            <div class="v-dot">✓</div>
+                            <div class="v-info">
+                                <h5>Proof Submitted</h5>
+                                <p>Your documents have been received</p>
+                            </div>
+                        </div>
+                        <div class="v-step active">
+                            <div class="v-dot">●</div>
+                            <div class="v-info">
+                                <h5>Under Review</h5>
+                                <p>Blockchain verification in progress (up to 48 hours)</p>
+                            </div>
+                        </div>
+                        <div class="v-step">
+                            <div class="v-dot">○</div>
+                            <div class="v-info">
+                                <h5>Investment Activated</h5>
+                                <p>You will receive email confirmation</p>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security Section -->
+    <section class="section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">Security</span>
+                <h2>Your Investment is Protected</h2>
+                <p>We employ industry-leading security measures to safeguard your assets.</p>
+            </div>
+
+            <div class="security-grid">
+                <div class="security-card">
+                    <div class="security-icon">🔐</div>
+                    <h3>Blockchain Verified</h3>
+                    <p>Every transaction is recorded and verifiable on the Ethereum blockchain for complete transparency.</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">🛡️</div>
+                    <h3>Asset Backing</h3>
+                    <p>All investments are backed by physical agricultural produce and gold reserves held in secure vaults.</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">🔍</div>
+                    <h3>48H Verification</h3>
+                    <p>Our compliance team manually verifies every deposit to prevent fraud and ensure accuracy.</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">📋</div>
+                    <h3>Full Audit Trail</h3>
+                    <p>Complete documentation and reporting for every investor with monthly performance statements.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">Golden<span>ice</span></a>
+                <p>Bridging traditional agriculture and precious metals with modern blockchain technology. Invest with confidence, transparency, and security.</p>
+            </div>
+            <div>
+                <h4 class="footer-title">Invest</h4>
+                <ul class="footer-links">
+                    <li><a href="#invest">Agriculture Plans</a></li>
+                    <li><a href="#invest">Gold Standard</a></li>
+                    <li><a href="#invest">Mixed Portfolio</a></li>
+                    <li><a href="#charts">Performance</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Support</h4>
+                <ul class="footer-links">
+                    <li><a href="#how">How to Invest</a></li>
+                    <li><a href="#deposit">Deposit Guide</a></li>
+                    <li><a href="#verify">Verify Payment</a></li>
+                    <li><a href="#">Contact Support</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Risk Disclosure</a></li>
+                    <li><a href="#">Compliance</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="risk-disclaimer">
+            <strong>Risk Disclaimer:</strong> All investments carry risk. Past performance does not guarantee future results. Agriculture and gold investments are subject to market volatility, climate conditions, and commodity price fluctuations. Please invest only what you can afford to lose. Goldenice International is not a licensed financial advisor. Consult with a professional before making investment decisions.
+        </div>
+
+        <div class="footer-bottom">
+            &copy; 2026 Goldenice International. All rights reserved. | Wallet: 0x75f3...7c2b
+        </div>
+    </footer>
+
+    <script>
+        // Wallet Address
+        const WALLET_ADDRESS = '0x75f3dd9c350c3d2f2cfc4102618a079cf48f7c2b';
+
+        // Toast Notification
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `
+                <div style="width: 32px; height: 32px; background: ${type === 'success' ? 'var(--success)' : 'var(--gold)'}; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; flex-shrink: 0;">${type === 'success' ? '✓' : 'ℹ'}</div>
+                <div>${message}</div>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => toast.remove(), 400);
+            }, 4000);
+        }
+
+        // Copy Wallet
+        function copyWallet(address) {
+            navigator.clipboard.writeText(address).then(() => {
+                showToast('Wallet address copied to clipboard!');
+            }).catch(() => {
+                // Fallback
+                const textarea = document.createElement('textarea');
+                textarea.value = address;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast('Wallet address copied to clipboard!');
+            });
+        }
+
+        // Select Plan
+        function selectPlan(planName, minEth) {
+            document.getElementById('planSelect').value = planName.toLowerCase().includes('agriculture') ? 'agriculture' : 
+                                                           planName.toLowerCase().includes('gold') ? 'gold' : 'portfolio';
+            document.querySelector('#verify').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Selected: ${planName} (Min: ${minEth} ETH). Please proceed to deposit.`);
+        }
+
+        // Mini Chart (Hero)
+        const miniCtx = document.getElementById('miniChart').getContext('2d');
+        const miniGradient = miniCtx.createLinearGradient(0, 0, 0, 120);
+        miniGradient.addColorStop(0, 'rgba(201, 169, 110, 0.3)');
+        miniGradient.addColorStop(1, 'rgba(201, 169, 110, 0)');
+
+        new Chart(miniCtx, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    data: [3150, 3220, 3180, 3290, 3240, 3310, 3247],
+                    borderColor: '#C9A96E',
+                    backgroundColor: miniGradient,
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { display: false },
+                    y: { display: false }
+                }
+            }
+        });
+
+        // Growth Chart
+        const growthCtx = document.getElementById('growthChart').getContext('2d');
+        const growthGradient = growthCtx.createLinearGradient(0, 0, 0, 350);
+        growthGradient.addColorStop(0, 'rgba(201, 169, 110, 0.2)');
+        growthGradient.addColorStop(1, 'rgba(201, 169, 110, 0)');
+
+        const growthChart = new Chart(growthCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [
+                    {
+                        label: 'Agriculture Fund',
+                        data: [100, 108, 115, 112, 125, 132, 140, 138, 150, 158, 165, 172],
+                        borderColor: '#27ae60',
+                        backgroundColor: 'transparent',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#27ae60'
+                    },
+                    {
+                        label: 'Gold Fund',
+                        data: [100, 103, 110, 118, 115, 125, 130, 138, 142, 148, 155, 162],
+                        borderColor: '#C9A96E',
+                        backgroundColor: growthGradient,
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#C9A96E'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    intersect: false,
+                    mode: 'index'
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        align: 'end',
+                        labels: {
+                            usePointStyle: true,
+                            padding: 20,
+                            font: { family: 'Inter', size: 12 }
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: '#1a1a1a',
+                        titleFont: { family: 'Inter', size: 13 },
+                        bodyFont: { family: 'Inter', size: 12 },
+                        padding: 12,
+                        cornerRadius: 8,
+                        displayColors: true
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { family: 'Inter', size: 11 }, color: '#999' }
+                    },
+                    y: {
+                        grid: { color: '#f0f0f0' },
+                        ticks: { font: { family: 'Inter', size: 11 }, color: '#999' }
+                    }
+                }
+            }
+        });
+
+        // Chart Filter
+        function updateChart(period) {
+            document.querySelectorAll('.chart-filter').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Simulate data update
+            const newData = period === '1M' ? 
+                [158, 160, 162, 165, 168, 170, 172] :
+                period === '3M' ? 
+                [150, 152, 155, 158, 160, 162, 165, 168, 170, 172, 174, 175] :
+                [100, 108, 115, 112, 125, 132, 140, 138, 150, 158, 165, 172];
+
+            growthChart.data.datasets[1].data = newData;
+            growthChart.update();
+            showToast(`Chart updated: ${period} view`);
+        }
+
+        // ETH Price Simulation
+        setInterval(() => {
+            const base = 3247.85;
+            const variation = (Math.random() - 0.5) * 10;
+            const newPrice = (base + variation).toFixed(2);
+            document.getElementById('ethPrice').textContent = '$' + newPrice;
+        }, 5000);
+
+        // File Upload
+        let uploadedFiles = [];
+
+        function handleProofFile(event) {
+            const files = Array.from(event.target.files);
+            processFiles(files);
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            document.getElementById('dropzone').classList.add('dragover');
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            document.getElementById('dropzone').classList.remove('dragover');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            document.getElementById('dropzone').classList.remove('dragover');
+            const files = Array.from(e.dataTransfer.files);
+            processFiles(files);
+        }
+
+        function processFiles(files) {
+            const list = document.getElementById('fileList');
+            
+            files.forEach(file => {
+                if (file.size > 10 * 1024 * 1024) {
+                    showToast(`${file.name} exceeds 10MB limit`, 'error');
+                    return;
+                }
+                uploadedFiles.push(file);
+                const item = document.createElement('div');
+                item.className = 'file-item';
+                item.innerHTML = `
+                    📄 ${file.name}
+                    <span style="cursor: pointer; font-weight: bold;" onclick="this.parentElement.remove()">×</span>
+                `;
+                list.appendChild(item);
+            });
+
+            if (files.length > 0) {
+                showToast(`${files.length} file(s) ready for upload`);
+            }
+        }
+
+        // Submit Proof
+        function submitProof(event) {
+            event.preventDefault();
+
+            if (uploadedFiles.length === 0) {
+                showToast('Please upload proof of transaction', 'error');
+                return;
+            }
+
+            const btn = event.target.querySelector('.submit-proof-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '⏳ Verifying...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                
+                document.getElementById
